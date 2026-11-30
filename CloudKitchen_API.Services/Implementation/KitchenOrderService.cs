@@ -10,7 +10,7 @@ namespace CloudKitchen_API.Services.Implementation
 {
     public class KitchenOrderService : IKitchenOrderService
     {
-        private static readonly string[] AllowedTransitions = { "Placed", "Accepted", "Preparing", "Ready", "PickedUp", "Delivered" };
+        private static readonly string[] AllowedTransitions = { "Placed", "Accepted", "Preparing", "Ready", "PickedUp", "Delivered", "Rejected" };
 
         private readonly KitchenDbContext _db;
         public KitchenOrderService(KitchenDbContext db) => _db = db;
@@ -24,7 +24,7 @@ namespace CloudKitchen_API.Services.Implementation
             else
                 q = q.Where(o => o.Status == status);
 
-            return await q.OrderBy(o => o.PlacedAt)
+            return await q.OrderByDescending(o => o.PlacedAt)
                 .Select(o => new KitchenOrderListItemDto
                 {
                     Id = o.Id,
@@ -35,7 +35,13 @@ namespace CloudKitchen_API.Services.Implementation
                     PlacedAt = o.PlacedAt,
                     ItemCount = o.OrderItems.Sum(i => i.Quantity),
                     CustomerName = o.User.FullName,
-                    CustomerMobile = o.User.Mobile
+                    CustomerMobile = o.User.Mobile,
+                    Lines = o.OrderItems.Select(x => new KitchenOrderLineDto
+                    {
+                        ItemName = x.ItemName,
+                        Portion = x.Portion,
+                        Quantity = x.Quantity
+                    }).ToList()
                 }).ToListAsync();
         }
 

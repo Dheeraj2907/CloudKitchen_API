@@ -35,4 +35,10 @@ public class MenuController : ControllerBase
     [HttpGet("search")]
     public async Task<IActionResult> Search([FromQuery] string q, [FromQuery] int page = 1, [FromQuery] int pageSize = 20)
         => Ok(new ApiResponse { Success = true, Data = await _menuService.SearchAsync(q, page, pageSize) });
+
+    [HttpGet("all")]
+    public async Task<IActionResult> All([FromQuery] int limit = int.MaxValue)
+        => Ok(new ApiResponse { Success = true, Data = await _menuService.GetAllAsync(limit) });
+
+
 }

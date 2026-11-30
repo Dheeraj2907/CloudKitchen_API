@@ -406,6 +406,9 @@ public partial class KitchenDbContext : DbContext
             entity.HasOne(d => d.Order).WithMany(p => p.OrderItems)
                 .HasForeignKey(d => d.OrderId)
                 .HasConstraintName("order_items_order_id_fkey");
+            entity.Property(e => e.Portion)
+                .HasMaxLength(10)
+                .HasColumnName("portion");
         });
 
         modelBuilder.Entity<RefreshToken>(entity =>

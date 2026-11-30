@@ -10,5 +10,6 @@ public interface IMenuService
 
     Task<MenuItemDetailDto> GetItemDetailsAsync(Guid itemId);
     Task<List<MenuItemListDto>> GetPopularAsync(int limit);
+    Task<List<MenuItemListDto>> GetAllAsync(int limit);
     Task<List<MenuItemListDto>> SearchAsync(string query, int page, int pageSize);
 }

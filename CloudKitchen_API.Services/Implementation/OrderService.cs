@@ -52,13 +52,11 @@ public class OrderService : IOrderService
 
             //TODO
             // Portion-aware price
-            decimal unitPrice;
-                
-                //ci.Portion == "Half"
-                //? mi.HalfPrice ?? throw new ApiException($"Half portion not available for '{mi.Name}'.")
-                //: mi.FullPrice ?? mi.Price;
+            decimal unitPrice = ci.Portion == "Half"
+            ? mi.HalfPrice ?? throw new ApiException($"Half portion not available for '{mi.Name}'.")
+            : mi.FullPrice ?? mi.Price;
 
-            var lineTotal = 1 * ci.Quantity;
+            var lineTotal = unitPrice * ci.Quantity;
             subTotal += lineTotal;
 
             orderItems.Add(new OrderItem
@@ -68,6 +66,7 @@ public class OrderService : IOrderService
                 ItemName = mi.Name,
                 Quantity = ci.Quantity,
                 LineTotal = lineTotal,
+                Portion = ci.Portion
             });
         }
 
@@ -128,7 +127,7 @@ public class OrderService : IOrderService
             await _db.SaveChangesAsync();
             await tx.CommitAsync();
         }
-        catch
+        catch(Exception ex)
         {
             await tx.RollbackAsync();
             throw;
@@ -276,5 +275,5 @@ public class OrderService : IOrderService
     }
 
     private static string GenerateOrderNumber()
-        => $"ORD-{DateTime.UtcNow:yyyyMMddHHmmss}-{Random.Shared.Next(100, 999)}";
+    => $"ORD-{DateTime.UtcNow:yyMMddHHmm}-{Random.Shared.Next(10, 99)}";
 }

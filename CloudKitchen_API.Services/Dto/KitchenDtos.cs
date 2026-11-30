@@ -15,6 +15,8 @@ namespace CloudKitchen_API.Services.Dto
         public int ItemCount { get; set; }
         public string? CustomerName { get; set; }
         public string? CustomerMobile { get; set; }
+        public List<KitchenOrderLineDto> Lines { get; set; } = new();
+
     }
 
     public class KitchenOrderDetailDto

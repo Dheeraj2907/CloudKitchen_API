@@ -38,7 +38,8 @@ namespace CloudKitchen_API.Services.Implementation
                 throw new ApiException("Category not found.");
             if (string.IsNullOrWhiteSpace(r.Name))
                 throw new ApiException("Name required.");
-            if (r.Price < 0) throw new ApiException("Price cannot be negative.");
+            if (r.HalfPrice < 0) throw new ApiException("Half price cannot be negative.");
+            if (r.FullPrice < 0) throw new ApiException("Full price cannot be negative.");
 
             // Save the image first (if any)
             string? imageUrl = null;
@@ -85,11 +86,11 @@ namespace CloudKitchen_API.Services.Implementation
             m.CategoryId = r.CategoryId; 
             m.Name = r.Name.Trim(); 
             m.Description = r.Description?.Trim();
-            m.Price = r.Price; 
             m.HalfPrice = r.HalfPrice; 
             m.FullPrice = r.FullPrice;
             m.ImageUrl = r.ImageUrl; 
-            m.IsPopular = r.IsPopular; 
+            m.IsPopular = r.IsPopular;
+            m.ImageUrl = newImage;
             m.DisplayOrder = r.DisplayOrder;
 
             await _db.SaveChangesAsync();
@@ -176,7 +177,7 @@ namespace CloudKitchen_API.Services.Implementation
             c.Name = r.Name.Trim(); 
             c.ImageUrl = newImage; 
             c.DisplayOrder = r.DisplayOrder;
-
+            c.IsActive = r.IsAvailable;
             await _db.SaveChangesAsync();
 
             // Delete the old image only if it was replaced
@@ -217,5 +218,12 @@ namespace CloudKitchen_API.Services.Implementation
             CategoryId = m.CategoryId,
             CategoryName = m.Category.Name
         };
+
+        public async Task SetAvailabilityCategoryAsync(Guid id, bool isAvailable)
+        {
+            var m = await _db.Categories.FindAsync(id) ?? throw new ApiException("Category not found.");
+            m.IsActive = isAvailable;
+            await _db.SaveChangesAsync();
+        }
     }
 }

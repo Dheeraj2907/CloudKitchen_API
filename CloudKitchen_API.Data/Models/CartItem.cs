@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CloudKitchen_API.Data.Models;
 
@@ -15,7 +16,8 @@ public partial class CartItem
 
     public DateTime AddedAt { get; set; }
 
-    public string Portion { get; set; } = null!;
+    [Column("portion")]
+    public string? Portion { get; set; }
 
     public virtual MenuItem MenuItem { get; set; } = null!;
 

@@ -65,11 +65,20 @@ namespace CloudKitchen_API.Controllers
             catch (ApiException ex) { return BadRequest(new ApiResponse { Success = false, Message = ex.Message }); }
         }
 
+
         [HttpDelete("categories/{id:guid}")]
         public async Task<IActionResult> DeleteCategory(Guid id)
         {
             try { await _svc.DeleteCategoryAsync(id); return Ok(new ApiResponse { Success = true }); }
             catch (ApiException ex) { return BadRequest(new ApiResponse { Success = false, Message = ex.Message }); }
         }
+
+        [HttpPut("categories/{id:guid}/availability")]
+        public async Task<IActionResult> SetCategoryAvailability(Guid id, [FromBody] AvailabilityRequest r)
+        {
+            try { await _svc.SetAvailabilityCategoryAsync(id, r.IsAvailable); return Ok(new ApiResponse { Success = true }); }
+            catch (ApiException ex) { return NotFound(new ApiResponse { Success = false, Message = ex.Message }); }
+        }
+
     }
 }

@@ -11,6 +11,24 @@ public class MenuService : IMenuService
 
     public MenuService(KitchenDbContext db) => _db = db;
 
+    public async Task<List<MenuItemListDto>> GetAllAsync(int limit)
+    {
+        return await _db.MenuItems
+                    .Where(m => m.IsAvailable)
+                    .OrderBy(m => m.DisplayOrder)
+                    .Take(limit)
+                    .Select(m => new MenuItemListDto
+                    {
+                        Id = m.Id,
+                        Name = m.Name,
+                        Description = m.Description,
+                        HalfPrice = m.HalfPrice,
+                        FullPrice = m.FullPrice,
+                        ImageUrl = m.ImageUrl,
+                        IsPopular = m.IsPopular
+                    }).ToListAsync();
+    }
+
     public async Task<List<MenuItemListDto>> GetByCategoryAsync(Guid categoryId, int page, int pageSize)
     {
         page = Math.Max(1, page);
@@ -34,7 +52,7 @@ public class MenuService : IMenuService
 
     public async Task<List<CategoryDto>> GetCategoriesAsync()
     {
-        var items = await _db.Categories.Where(x => x.IsActive).Select(m => new CategoryDto
+        var items = await _db.Categories.Where(x => x.IsActive).OrderBy(x => x.DisplayOrder).Select(m => new CategoryDto
         {
             Id = m.Id,
             Name = m.Name,

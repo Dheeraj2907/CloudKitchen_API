@@ -16,6 +16,8 @@ namespace CloudKitchen_API.Services.Interfaces
         Task<List<CategoryDto>> GetCategoriesAsync();
         Task<CategoryDto> CreateCategoryAsync(AdminCategoryRequest request);
         Task<CategoryDto> UpdateCategoryAsync(Guid id, AdminCategoryRequest request);
+        Task SetAvailabilityCategoryAsync(Guid id, bool isAvailable);
+
         Task DeleteCategoryAsync(Guid id);
     }
 }

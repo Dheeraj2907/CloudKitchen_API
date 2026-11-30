@@ -72,6 +72,8 @@ builder.Services
     .AddScoped<INotificationService, NotificationService>()
     .AddScoped<IAdminMenuService, AdminMenuService>()
     .AddScoped<IOrderNotifier, OrderNotifier>()
+    .AddScoped<IKitchenOrderService, KitchenOrderService>()
+    .AddScoped<IAdminCouponService, AdminCouponService>()
     .AddScoped<INotificationQueryService, NotificationQueryService>()
     .AddScoped<IImageStorageService, LocalImageStorageService>(); 
 
