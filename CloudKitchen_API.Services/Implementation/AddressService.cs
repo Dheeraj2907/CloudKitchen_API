@@ -27,6 +27,8 @@ public class AddressService : IAddressService
         {
             Id = Guid.NewGuid(),
             UserId = userId,
+            Name = r.Name,
+            Mobile = r.Mobile,
             Label = r.Label,
             Line1 = r.Line1,
             Line2 = r.Line2,
@@ -87,6 +89,8 @@ public class AddressService : IAddressService
     private static AddressDto Map(Address a) => new()
     {
         Id = a.Id,
+        Name = a.Name,
+        Mobile = a.Mobile,
         Label = a.Label,
         Line1 = a.Line1,
         Line2 = a.Line2,
@@ -96,6 +100,7 @@ public class AddressService : IAddressService
         Landmark = a.Landmark,
         Latitude = a.Latitude,
         Longitude = a.Longitude,
-        IsDefault = a.IsDefault
+        IsDefault = a.IsDefault,
+        
     };
 }

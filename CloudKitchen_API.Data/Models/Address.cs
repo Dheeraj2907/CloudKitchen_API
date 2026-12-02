@@ -8,7 +8,8 @@ public partial class Address
     public Guid Id { get; set; }
 
     public Guid UserId { get; set; }
-
+    public string Name { get; set; } = null!;
+    public string Mobile { get; set; } = null!;
     public string Label { get; set; } = null!;
 
     public string Line1 { get; set; } = null!;

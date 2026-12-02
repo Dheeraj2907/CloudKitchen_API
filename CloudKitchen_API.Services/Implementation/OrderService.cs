@@ -276,4 +276,27 @@ public class OrderService : IOrderService
 
     private static string GenerateOrderNumber()
     => $"ORD-{DateTime.UtcNow:yyMMddHHmm}-{Random.Shared.Next(10, 99)}";
+
+    public async Task<List<OrderHistoryResponse>> OrderHistoryListAsync(Guid userId)
+    {
+        var res = await _db.Orders.Include(x => x.OrderItems).Where(x => x.UserId == userId)
+             .OrderByDescending(x => x.PlacedAt)
+             .Select(x => new OrderHistoryResponse
+             {
+                 OrderId = x.Id,
+                 OrderNumber = x.OrderNumber,
+                 Status = x.Status,
+                 TotalAmount = x.TotalAmount,
+                 PlacedAt = x.PlacedAt,
+                 OrderItems = x.OrderItems.Select(oi => new OrderItemDto
+                 {
+                     MenuItemId = oi.MenuItemId,
+                     ItemName = oi.ItemName,
+                     Quantity = oi.Quantity,
+                     LineTotal = oi.LineTotal,
+                     Portion = oi.Portion
+                 }).ToList()
+             }).ToListAsync();
+        return res;
+    }
 }

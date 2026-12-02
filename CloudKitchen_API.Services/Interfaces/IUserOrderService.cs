@@ -8,4 +8,5 @@ public interface IOrderService
     Task<TrackOrderResponse> TrackOrderAsync(Guid userId, Guid orderId);
     Task<ReorderResponse> ReorderAsync(Guid userId, Guid orderId);
     Task CancelOrderAsync(Guid userId, Guid orderId, string reason);
+    Task<List<OrderHistoryResponse>> OrderHistoryListAsync(Guid userId);
 }

@@ -19,6 +19,8 @@ public class ProfileResponse
 public class AddressDto
 {
     public Guid Id { get; set; }
+    public string Name { get; set; } = null!;
+    public string Mobile { get; set; } = null!;
     public string Label { get; set; } = null!;
     public string Line1 { get; set; } = null!;
     public string? Line2 { get; set; }
@@ -33,6 +35,8 @@ public class AddressDto
 
 public class AddressCreateRequest
 {
+    public string Name { get; set; } = null!;
+    public string Mobile { get; set; } = null!;
     public string Label { get; set; } = null!;
     public string Line1 { get; set; } = null!;
     public string? Line2 { get; set; }

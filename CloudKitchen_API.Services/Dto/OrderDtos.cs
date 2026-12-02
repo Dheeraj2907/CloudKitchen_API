@@ -54,3 +54,23 @@ public class SkippedItem
     public string Name { get; set; } = null!;
     public string Reason { get; set; } = null!;
 }
+
+public class OrderHistoryResponse
+{
+    public Guid OrderId { get; set; }
+    public string OrderNumber { get; set; } = null!;
+    public string Status { get; set; } = null!;
+    public decimal TotalAmount { get; set; }
+    public DateTime PlacedAt { get; set; }
+    public List<OrderItemDto> OrderItems { get; set; } = new();
+}
+
+public class OrderItemDto
+{
+    public Guid Id { get; set; }
+    public Guid MenuItemId { get; set; }
+    public string ItemName { get; set; } = null!;
+    public int Quantity { get; set; }
+    public decimal LineTotal { get; set; }
+    public string Portion { get; set; } = null!;
+}

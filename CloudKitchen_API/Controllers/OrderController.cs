@@ -58,6 +58,20 @@ public class OrderController : ControllerBase
         }
     }
 
+    [HttpGet("order-history")]
+    public async Task<IActionResult> OrderHistoryList()
+    {
+        try
+        {
+            var result = await _orderService.OrderHistoryListAsync(User.GetUserId());
+            return Ok(new ApiResponse { Success = true, Data = result });
+        }
+        catch (ApiException ex)
+        {
+            return BadRequest(new ApiResponse { Success = false, Message = ex.Message });
+        }
+    }
+
     [HttpPost("{id:guid}/cancel")]
     public async Task<IActionResult> Cancel(Guid id, [FromBody] CancelOrderRequest request)
     {
