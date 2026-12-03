@@ -54,7 +54,7 @@ public class AddressService : IAddressService
         if (r.IsDefault && !addr.IsDefault)
             await _db.Addresses.Where(a => a.UserId == userId && a.Id != addressId)
                 .ExecuteUpdateAsync(s => s.SetProperty(a => a.IsDefault, false));
-
+        addr.Name = r.Name; addr.Mobile = r.Mobile;
         addr.Label = r.Label; addr.Line1 = r.Line1; addr.Line2 = r.Line2;
         addr.City = r.City; addr.State = r.State; addr.Pincode = r.Pincode;
         addr.Landmark = r.Landmark; addr.Latitude = r.Latitude;
