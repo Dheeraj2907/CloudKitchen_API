@@ -15,8 +15,8 @@ public class AdminCouponController : ControllerBase
     public AdminCouponController(IAdminCouponService svc) => _svc = svc;
 
     [HttpGet]
-    public async Task<IActionResult> GetAll([FromQuery] bool includeInactive = false)
-        => Ok(new ApiResponse { Success = true, Data = await _svc.GetAllAsync(includeInactive) });
+    public async Task<IActionResult> GetAll()
+        => Ok(new ApiResponse { Success = true, Data = await _svc.GetAllAsync() });
 
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] AdminCouponRequest r)

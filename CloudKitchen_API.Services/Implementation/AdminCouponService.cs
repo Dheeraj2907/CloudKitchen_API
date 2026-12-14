@@ -13,10 +13,9 @@ namespace CloudKitchen_API.Services.Implementation
         private readonly KitchenDbContext _db;
         public AdminCouponService(KitchenDbContext db) => _db = db;
 
-        public async Task<List<CouponListDto>> GetAllAsync(bool includeInactive)
+        public async Task<List<CouponListDto>> GetAllAsync()
         {
             var q = _db.Coupons.AsQueryable();
-            if (!includeInactive) q = q.Where(c => c.IsActive);
             return await q.OrderByDescending(c => c.ValidTo).Select(c => new CouponListDto
             {
                 Id = c.Id,
@@ -26,7 +25,8 @@ namespace CloudKitchen_API.Services.Implementation
                 DiscountValue = c.DiscountValue,
                 MaxDiscount = c.MaxDiscount,
                 MinOrderValue = c.MinOrderValue,
-                ValidTo = c.ValidTo
+                ValidTo = c.ValidTo,
+                IsActive = c.IsActive
             }).ToListAsync();
         }
 

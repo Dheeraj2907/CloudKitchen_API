@@ -219,7 +219,8 @@ public class OrderService : IOrderService
                     UserId = userId,
                     MenuItemId = mi.Id,
                     Quantity = item.Quantity,
-                    AddedAt = DateTime.UtcNow
+                    AddedAt = DateTime.UtcNow,
+                    Portion = item.Portion
                 });
             }
             response.AddedMenuItemIds.Add(mi.Id);

@@ -10,7 +10,8 @@ public class CouponListDto
     public decimal? MaxDiscount { get; set; }
     public decimal MinOrderValue { get; set; }
     public DateTime ValidTo { get; set; }
-}
+    public bool IsActive { get; set; }
+    }
 
 public class ValidateCouponRequest
 {

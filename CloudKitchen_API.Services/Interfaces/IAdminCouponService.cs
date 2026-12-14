@@ -7,7 +7,7 @@ namespace CloudKitchen_API.Services.Interfaces
 {
     public interface IAdminCouponService
     {
-        Task<List<CouponListDto>> GetAllAsync(bool includeInactive);
+        Task<List<CouponListDto>> GetAllAsync();
         Task<CouponListDto> CreateAsync(AdminCouponRequest request);
         Task<CouponListDto> UpdateAsync(Guid id, AdminCouponRequest request);
         Task SetActiveAsync(Guid id, bool active);

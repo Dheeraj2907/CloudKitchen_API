@@ -20,22 +20,29 @@ public class CartService : ICartService
         if (!mi.IsAvailable) throw new ApiException($"'{mi.Name}' is unavailable.");
         if (request.Portion == "Half" && mi.HalfPrice == null)
             throw new ApiException($"Half portion not available for '{mi.Name}'.");
+        try
+            {
 
-        var existing = await _db.CartItems.FirstOrDefaultAsync(c =>
-            c.UserId == userId && c.MenuItemId == mi.Id && c.Portion == request.Portion);
+            var existing = await _db.CartItems.FirstOrDefaultAsync(c =>
+                c.UserId == userId && c.MenuItemId == mi.Id && c.Portion == request.Portion);
 
-        if (existing != null) existing.Quantity += request.Quantity;
-        else _db.CartItems.Add(new CartItem
-        {
-            Id = Guid.NewGuid(),
-            UserId = userId,
-            MenuItemId = mi.Id,
-            Quantity = request.Quantity,
-            Portion = request.Portion,
-            AddedAt = DateTime.UtcNow
-        });
+            if (existing != null) existing.Quantity += request.Quantity;
+            else _db.CartItems.Add(new CartItem
+                {
+                Id = Guid.NewGuid(),
+                UserId = userId,
+                MenuItemId = mi.Id,
+                Quantity = request.Quantity,
+                Portion = request.Portion,
+                AddedAt = DateTime.UtcNow
+                });
 
-        await _db.SaveChangesAsync();
+            await _db.SaveChangesAsync();
+            }
+        catch(Exception ex)
+            {
+
+            }
         return await GetCartAsync(userId);
     }
 
