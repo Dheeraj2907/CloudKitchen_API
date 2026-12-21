@@ -115,6 +115,7 @@ namespace CloudKitchen_API.Services.Implementation
             var m = await _db.MenuItems.FindAsync(id) ?? throw new ApiException("Menu item not found.");
             // Soft-delete: keep the row (order_items reference it), just hide it
             m.IsAvailable = false;
+            _db.MenuItems.Remove(m);
             await _db.SaveChangesAsync();
         }
 
