@@ -1,0 +1,190 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Deletion Request - ATRS Kitchen</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fffaf5;
+            color: #292524;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #f97316;
+            color: white;
+            padding: 25px 20px;
+        }
+
+            header h1 {
+                margin: 0;
+            }
+
+            header a {
+                color: white;
+                text-decoration: none;
+            }
+
+        main {
+            max-width: 550px;
+            margin: 45px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: #ea580c;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #f97316;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background: #ea580c;
+            }
+
+        #message {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #78716c;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                margin: 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>ATRS Kitchen</h1>
+        <a href="delete-account.html">← Back</a>
+    </header>
+
+    <main>
+        <h2>Account Deletion Request</h2>
+
+        <p>
+            Please enter the mobile number registered with your
+            ATRS Kitchen account.
+        </p>
+
+        <form id="deletionForm">
+
+            <label for="mobile">Registered Mobile Number</label>
+
+            <input type="tel"
+                   id="mobile"
+                   name="mobile"
+                   placeholder="Enter your 10-digit mobile number"
+                   maxlength="10"
+                   pattern="[6-9][0-9]{9}"
+                   inputmode="numeric"
+                   autocomplete="tel-national"
+                   required>
+
+            <button type="submit">Submit Request</button>
+
+        </form>
+
+        <p id="message" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer>
+        © 2026 ATRS Kitchen. All rights reserved.
+    </footer>
+
+    <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+    const form = document.getElementById('deletionForm');
+    const mobileInput = document.getElementById('mobile');
+    const message = document.getElementById('message');
+
+        let registerUser = [];
+
+
+    if (form && mobileInput && message) {
+
+        form.addEventListener('submit', function (event) {
+
+            event.preventDefault();
+
+            var mobile = (mobileInput as HTMLInputElement).value.trim();
+
+            if (!/^[6-9][0-9]{9}$/.test(mobile)) {
+                message.textContent = 'Please enter a valid 10-digit mobile number.';
+                message.style.color = 'red';
+                return;
+            }
+
+            const userData = {
+                mobile: mobile,
+                requestAt: new Date().toISOString(),
+                status:"Pending"
+            }
+
+            const jsonData = JSON.stringify(userData, null, 2);
+
+
+            registerUser.push(jsonData);
+
+            console.log(registerUser);
+
+            message.textContent = 'Mobile number validated successfully. Backend integration is pending.';
+            message.style.color = 'green';
+
+        });
+
+    }
+
+    });
+
+
+
+    </script>
+
+</body>
+</html>
